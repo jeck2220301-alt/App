@@ -1,0 +1,15 @@
+{% if songs %}
+  <div class="song-grid" data-song-grid>
+  {% for song in songs %}
+    <article class="song-card" data-song-card data-search="{{ (song.title ~ ' ' ~ song.artist ~ ' ' ~ song.genre)|lower }}">
+      <div class="cover {{ song.cover_style }} cover-large" role="img" aria-label="Carátula generada para {{ song.title }}"><span class="cover-note">♫</span><span class="cover-kicker">RITMO · {{ song.genre|upper }}</span></div>
+      <div class="song-card-copy"><div class="song-title-line"><div><h3>{{ song.title }}</h3><p>{{ song.artist }}</p></div><button class="card-play" type="button" data-play-song="{{ song.id }}" aria-label="Reproducir {{ song.title }}">▶</button></div>
+        <div class="song-card-actions"><span class="song-genre">{{ song.genre }} <i>·</i> {{ song.duration_seconds|duration }}</span>
+          {% if current_user %}<form method="post" action="{{ url_for('toggle_favorite', song_id=song.id) }}" data-favorite-form><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-action favorite-action {{ 'is-saved' if song.id in favorite_song_ids else '' }}" type="submit" aria-pressed="{{ 'true' if song.id in favorite_song_ids else 'false' }}" aria-label="{{ 'Quitar de' if song.id in favorite_song_ids else 'Añadir a' }} favoritos">{{ '♥' if song.id in favorite_song_ids else '♡' }} Favorito</button></form>{% endif %}
+          {% if playlist is defined %}<form action="{{ url_for('remove_playlist_song', playlist_id=playlist.id, song_id=song.id) }}" method="post" data-async-form><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-action danger-action" type="submit" aria-label="Quitar {{ song.title }} de la playlist">Quitar</button></form>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+{% else %}<div class="empty-state"><span class="empty-icon">♫</span><h3>Aún no hay canciones aquí</h3><p>Cuando añadas música a tu colección, la encontrarás en este espacio.</p></div>{% endif %}

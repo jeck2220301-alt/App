@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Fuentes y licencias{% endblock %}
+{% block content %}<div class="page-wrap narrow-page">
+  <section class="page-heading"><p class="eyebrow">CATÁLOGO DE DEMOSTRACIÓN</p><h1>Fuentes y licencias<span>.</span></h1><p class="lede">Estas pistas enlazan a los archivos alojados por Wikimedia Commons. Revisa la ficha de cada obra para consultar su licencia y detalles de origen.</p></section>
+  <div class="license-list">{% for song in songs %}<article class="license-item"><span class="mini-cover cover {{ song.cover_style }}">♫</span><div><strong>{{ song.title }}</strong><small>{{ song.artist }} · {{ song.license }}</small><p>{{ song.attribution }}</p><a href="{{ song.source_url }}" target="_blank" rel="noopener noreferrer">Abrir ficha de origen ↗</a></div></article>{% endfor %}</div>
+  <p class="license-disclaimer">Los enlaces, la disponibilidad del archivo y la ficha de licencia pertenecen a Wikimedia Commons. La app no descarga ni vuelve a alojar esos archivos.</p>
+</div>{% endblock %}

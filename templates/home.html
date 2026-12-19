@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="page-wrap home-page">
+  <section class="welcome-row"><div><p class="eyebrow">TU ESPACIO MUSICAL</p><h1>Escucha a tu ritmo<span>.</span></h1><p class="lede">Canciones para concentrarte, moverte o simplemente estar.</p></div><a class="hero-action" href="{{ url_for('search') }}" data-nav><span>⌕</span><div><strong>Descubre algo nuevo</strong><small>Explora el catálogo</small></div><b>↗</b></a></section>
+
+  <section class="section-block quick-section"><div class="section-heading"><div><p class="eyebrow">HECHO PARA TI</p><h2>Entra a tu música</h2></div></div>
+    <div class="quick-grid">
+      <a href="{{ url_for('library') if current_user else url_for('auth_login') }}" data-nav class="quick-tile quick-favorites"><span class="quick-cover cover cover-violet">♥</span><strong>Mis favoritos</strong><span>Las canciones que guardaste</span><b>↗</b></a>
+      <a href="{{ url_for('library') if current_user else url_for('auth_login') }}" data-nav class="quick-tile quick-playlists"><span class="quick-cover cover cover-cyan">♫</span><strong>Mis playlists</strong><span>Tu música, a tu manera</span><b>↗</b></a>
+      {% for song in songs[:4] %}<button type="button" class="quick-tile quick-song" data-play-song="{{ song.id }}"><span class="quick-cover cover {{ song.cover_style }}"><span>♫</span></span><strong>{{ song.title }}</strong><span>{{ song.artist }}</span><b>▶</b></button>{% endfor %}
+    </div>
+  </section>
+
+  {% if current_user %}
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Tus favoritos</h2></div><a class="see-all" href="{{ url_for('library') }}" data-nav>Ver mi música <span>→</span></a></div>
+    {% set favs = favorite_song_ids %}{% set favourite_rows = songs|selectattr('id', 'in', favs)|list %}
+    {% if favourite_rows %}{% set songs = favourite_rows %}{% include "_song_cards.html" %}{% else %}<a class="empty-inline" href="{{ url_for('search') }}" data-nav><span>♡</span><div><strong>Todavía no has guardado canciones</strong><small>Explora y toca el corazón para agregarlas aquí.</small></div><b>→</b></a>{% endif %}
+  </section>
+  {% endif %}
+
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">UNA SELECCIÓN PARA EMPEZAR</p><h2>Explora el catálogo</h2></div><a class="see-all" href="{{ url_for('search') }}" data-nav>Ver todo <span>→</span></a></div>
+    {% include "_song_cards.html" %}
+  </section>
+  <p class="license-note">Las pistas de esta demo enlazan a grabaciones CC0 en Wikimedia Commons. <a href="{{ url_for('licenses') }}" data-nav>Conoce sus fuentes</a>.</p>
+</div>
+{% endblock %}

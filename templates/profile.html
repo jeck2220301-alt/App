@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Perfil{% endblock %}
+{% block content %}<div class="page-wrap narrow-page">
+  <section class="page-heading"><p class="eyebrow">TU CUENTA</p><h1>Perfil<span>.</span></h1><p class="lede">Administra la información de tu cuenta.</p></section>
+  <div class="profile-card"><div class="profile-avatar">{{ current_user.display_name[:1]|upper }}</div><form action="{{ url_for('update_profile') }}" method="post" data-async-form><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="display-name">Nombre visible</label><input id="display-name" name="display_name" value="{{ current_user.display_name }}" maxlength="60" required><label for="email-address">Correo electrónico</label><input id="email-address" value="{{ current_user.email }}" readonly><button class="button button-primary" type="submit">Guardar cambios</button></form></div>
+  <form action="{{ url_for('logout') }}" method="post" class="logout-form" data-async-form><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit" class="button button-quiet">Cerrar sesión</button></form>
+</div>{% endblock %}

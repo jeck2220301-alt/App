@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Mi música{% endblock %}
+{% block content %}<div class="page-wrap">
+  <section class="page-heading"><p class="eyebrow">TU BIBLIOTECA</p><h1>Mi música<span>.</span></h1><p class="lede">Todo lo que guardas, en un solo lugar.</p></section>
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">GUARDADAS POR TI</p><h2>Favoritos <span class="count-pill">{{ songs|length }}</span></h2></div></div>{% include "_song_cards.html" %}</section>
+  <section class="section-block" id="tus-playlists"><div class="section-heading"><div><p class="eyebrow">TUS COLECCIONES</p><h2>Playlists <span class="count-pill">{{ playlists|length }}</span></h2></div></div>
+    {% if playlists %}<div class="playlist-grid">{% for playlist in playlists %}<a href="{{ url_for('playlist_detail', playlist_id=playlist.id) }}" class="playlist-card" data-nav><span class="playlist-art cover cover-{{ ['violet','cyan','ember','green'][loop.index0 % 4] }}">♫</span><span><strong>{{ playlist.name }}</strong><small>{{ playlist.song_count }} {{ 'canción' if playlist.song_count == 1 else 'canciones' }}</small></span><b>→</b></a>{% endfor %}</div>{% else %}<div class="empty-inline"><span>▤</span><div><strong>Aún no tienes playlists</strong><small>Crea una para reunir canciones por momento o estado de ánimo.</small></div></div>{% endif %}
+    <form class="create-playlist-form" action="{{ url_for('create_playlist') }}" method="post" data-async-form id="crear-playlist"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="playlist-name">Crea una playlist</label><div><input id="playlist-name" name="name" type="text" maxlength="60" placeholder="Ej. Para el camino" required><button class="button button-primary" type="submit">＋ Crear playlist</button></div></form>
+  </section>
+</div>{% endblock %}

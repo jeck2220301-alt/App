@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Explorar{% endblock %}
+{% block content %}<div class="page-wrap">
+  <section class="page-heading"><p class="eyebrow">CATÁLOGO</p><h1>Encuentra tu sonido<span>.</span></h1><p class="lede">Busca por canción o artista y dale play.</p></section>
+  <section id="search-results">{% include "_search_results.html" %}</section>
+</div>{% endblock %}
